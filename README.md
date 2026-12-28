@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35543595/README.md)
 # Orbit
 
 A personal planner that runs entirely in your browser. Tasks, projects, a calendar, timers, goals and a weather forecast live in one HTML file. There is no build step, no framework, and no account.
@@ -17,7 +16,7 @@ A personal planner that runs entirely in your browser. Tasks, projects, a calend
   - Add your current location with one click.
   - The days show how many open tasks you have due, so you can plan around the forecast.
 - **Rain alerts:** open tasks due on rainy days (50% or higher chance of rain, or a rain, snow or storm forecast) appear under "Rain ahead" in the bell panel for the next 3 days. If notifications are enabled, you get at most one browser notification a day, after 8 AM, when rain meets a task due that day.
-- **Light and dark themes**, and a backup banner that reminds you to export your data.
+- **Light and dark themes**, a backup banner that reminds you to export your data, and automatic local backups.
 
 ## Getting started
 
@@ -44,11 +43,16 @@ Everything is stored in your browser's `localStorage` and never leaves your devi
 
 | Key | What it holds |
 | --- | --- |
-| `orbit-planner-v3` | Tasks, projects, goals, clocks, settings |
+| `orbit-planner-v3` | Main planner data: tasks, projects, goals, profile, settings, theme and clocks |
+| `orbit-planner-v3-backups` | Up to 5 recent automatic local backups of tasks, projects, goals and profile |
+| `orbit-planner-v3-unreadable` | First preserved copy of planner data if the main saved value cannot be read |
 | `orbit-theme` | Theme choice |
+| `orbit-lang` | Language choice |
 | `orbit-weather-v2` | Saved cities, cached forecasts, last rain notification day |
 
-Clearing your browser data deletes all of it. Use **Settings > Export backup** now and then, and **Import backup** to restore it. A backup is also how you move your data to another browser.
+Automatic backups are stored separately from your main planner data. They are created when planner data changes, with at least 30 minutes between automatic copies. They are kept in the same browser storage, so clearing browser site data deletes them too. Automatic backups are not cloud-synced and do not replace manual exports.
+
+Use **Settings > Export backup** now and then, and **Import backup** to restore it. An exported file is also how you move your data to another browser.
 
 Because storage is per browser and per location, the same file opened from a different place (a chat preview, a different folder, or a web server) starts with its own empty data.
 
